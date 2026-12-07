@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-sqlite-jsonb"
+dynamic = ["version"]
+description = "Native SQLite JSONB field for Django JSONField."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "BSD-3-Clause"
+authors = [
+    { name = "Gutierri Barboza", email = "me@gutierri.me" },
+]
+keywords = ["django", "sqlite", "jsonb", "jsonfield", "database"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Django",
+    "Framework :: Django :: 6.1",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+]
+dependencies = [
+    "Django>=6.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["django_sqlite_jsonb", "django_sqlite_jsonb.*"]
+
+[tool.setuptools_scm]
+version_file = "django_sqlite_jsonb/_version.py"
